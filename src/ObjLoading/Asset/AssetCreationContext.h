@@ -44,6 +44,11 @@ public:
 
     XAssetInfoGeneric* AddAssetGeneric(GenericAssetRegistration registration) const;
 
+    [[nodiscard]] Zone& GetZone() const
+    {
+        return m_zone;
+    }
+
     template<SubAssetDefinition SubAsset_t> XAssetInfo<typename SubAsset_t::Type>* AddSubAsset(AssetRegistration<SubAsset_t> registration)
     {
         return static_cast<XAssetInfo<typename SubAsset_t::Type>*>(AddSubAssetGeneric(std::move(registration)));
