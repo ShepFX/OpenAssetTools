@@ -133,3 +133,40 @@ namespace path_data
             *f << js.dump();
     }
 } // namespace path_data
+
+namespace
+{
+    void DumpStaticModels(AssetDumpingContext& context, const clipMap_t* c)
+    {
+        if (!c)
+            return;
+        nlohmann::json js;
+        js["name"] = c->name ? c->name : "";
+        auto& list = js["staticModels"] = nlohmann::json::array();
+        for (unsigned i = 0; i < c->numStaticModels && c->staticModelList; i++)
+        {
+            const auto& m = c->staticModelList[i];
+            list.push_back({{"model", m.xmodel && m.xmodel->name ? m.xmodel->name : ""},
+                            {"origin", {m.origin[0], m.origin[1], m.origin[2]}},
+                            {"absmin", {m.absmin[0], m.absmin[1], m.absmin[2]}},
+                            {"absmax", {m.absmax[0], m.absmax[1], m.absmax[2]}}});
+        }
+        const auto f = context.OpenAssetFile("clipmap/staticmodels.json");
+        if (f)
+            *f << js.dump(1);
+        con::info("Dumped {} clipmap static models", c->numStaticModels);
+    }
+} // namespace
+
+namespace path_data
+{
+    void DumperClipMapPvsT5::DumpAsset(AssetDumpingContext& context, const XAssetInfo<clipMap_t>& asset)
+    {
+        DumpStaticModels(context, asset.Asset());
+    }
+
+    void DumperClipMapT5::DumpAsset(AssetDumpingContext& context, const XAssetInfo<clipMap_t>& asset)
+    {
+        DumpStaticModels(context, asset.Asset());
+    }
+} // namespace path_data

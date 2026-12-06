@@ -41,6 +41,8 @@ void ObjWriter::RegisterAssetDumpers(AssetDumpingContext& context)
     RegisterAssetDumper(std::make_unique<path_data::DumperGameWorldSpT5>());
     RegisterAssetDumper(std::make_unique<path_data::DumperGameWorldMpT5>());
     RegisterAssetDumper(std::make_unique<path_data::DumperXModelCollT5>());
+    RegisterAssetDumper(std::make_unique<path_data::DumperClipMapT5>());
+    RegisterAssetDumper(std::make_unique<path_data::DumperClipMapPvsT5>());
     RegisterAssetDumper(std::make_unique<map_ents::DumperT5>());
     // REGISTER_DUMPER(AssetDumperGfxWorld, m_gfx_world)
     RegisterAssetDumper(std::make_unique<light_def::DumperT5>());

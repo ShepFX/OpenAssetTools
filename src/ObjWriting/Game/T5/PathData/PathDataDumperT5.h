@@ -24,4 +24,17 @@ namespace path_data
     protected:
         void DumpAsset(AssetDumpingContext& context, const XAssetInfo<T5::AssetXModel::Type>& asset) override;
     };
+
+    // Shep: dumps the clipmap's static model list (props with collision) to clipmap/<name>.staticmodels.json
+    class DumperClipMapPvsT5 final : public AbstractAssetDumper<T5::AssetClipMapPvs>
+    {
+    protected:
+        void DumpAsset(AssetDumpingContext& context, const XAssetInfo<T5::AssetClipMapPvs::Type>& asset) override;
+    };
+
+    class DumperClipMapT5 final : public AbstractAssetDumper<T5::AssetClipMap>
+    {
+    protected:
+        void DumpAsset(AssetDumpingContext& context, const XAssetInfo<T5::AssetClipMap::Type>& asset) override;
+    };
 } // namespace path_data
