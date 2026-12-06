@@ -17,4 +17,11 @@ namespace path_data
     protected:
         void DumpAsset(AssetDumpingContext& context, const XAssetInfo<T5::AssetGameWorldMp::Type>& asset) override;
     };
+
+    // Shep: dumps XModel collision surfaces (static-model player collision) to xmodelcoll/<name>.json
+    class DumperXModelCollT5 final : public AbstractAssetDumper<T5::AssetXModel>
+    {
+    protected:
+        void DumpAsset(AssetDumpingContext& context, const XAssetInfo<T5::AssetXModel::Type>& asset) override;
+    };
 } // namespace path_data

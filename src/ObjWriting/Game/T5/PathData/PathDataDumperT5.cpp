@@ -98,3 +98,38 @@ namespace path_data
         DumpPath(context, asset.Asset()->name, asset.Asset()->path);
     }
 } // namespace path_data
+
+namespace path_data
+{
+    void DumperXModelCollT5::DumpAsset(AssetDumpingContext& context, const XAssetInfo<XModel>& asset)
+    {
+        const auto* m = asset.Asset();
+        if (!m || !m->collSurfs || m->numCollSurfs <= 0)
+            return;
+        nlohmann::json js;
+        js["name"] = m->name ? m->name : "";
+        js["contents"] = m->contents;
+        auto& surfs = js["surfs"] = nlohmann::json::array();
+        for (int i = 0; i < m->numCollSurfs; i++)
+        {
+            const auto& cs = m->collSurfs[i];
+            nlohmann::json e;
+            e["contents"] = cs.contents;
+            e["surfFlags"] = cs.surfFlags;
+            e["bone"] = cs.boneIdx;
+            e["mins"] = {cs.mins[0], cs.mins[1], cs.mins[2]};
+            e["maxs"] = {cs.maxs[0], cs.maxs[1], cs.maxs[2]};
+            auto& tris = e["tris"] = nlohmann::json::array();
+            for (int t = 0; t < cs.numCollTris && cs.collTris; t++)
+            {
+                const auto& ct = cs.collTris[t];
+                tris.push_back({ct.plane[0], ct.plane[1], ct.plane[2], ct.plane[3], ct.svec[0], ct.svec[1], ct.svec[2], ct.svec[3],
+                                ct.tvec[0], ct.tvec[1], ct.tvec[2], ct.tvec[3]});
+            }
+            surfs.push_back(e);
+        }
+        const auto f = context.OpenAssetFile(std::string("xmodelcoll/") + (m->name ? m->name : "model") + ".json");
+        if (f)
+            *f << js.dump();
+    }
+} // namespace path_data
