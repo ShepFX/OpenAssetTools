@@ -9,6 +9,7 @@
 #include "Game/T5/XModel/XModelDumperT5.h"
 #include "LightDef/LightDefDumperT5.h"
 #include "Localize/LocalizeDumperT5.h"
+#include "PathData/PathDataDumperT5.h"
 #include "PhysConstraints/PhysConstraintsInfoStringDumperT5.h"
 #include "PhysPreset/PhysPresetInfoStringDumperT5.h"
 #include "RawFile/RawFileDumperT5.h"
@@ -37,8 +38,8 @@ void ObjWriter::RegisterAssetDumpers(AssetDumpingContext& context)
     // REGISTER_DUMPER(AssetDumperSndPatch, m_sound_patch)
     // REGISTER_DUMPER(AssetDumperClipMap, m_clip_map)
     // REGISTER_DUMPER(AssetDumperComWorld, m_com_world)
-    // REGISTER_DUMPER(AssetDumperGameWorldSp, m_game_world_sp)
-    // REGISTER_DUMPER(AssetDumperGameWorldMp, m_game_world_mp)
+    RegisterAssetDumper(std::make_unique<path_data::DumperGameWorldSpT5>());
+    RegisterAssetDumper(std::make_unique<path_data::DumperGameWorldMpT5>());
     RegisterAssetDumper(std::make_unique<map_ents::DumperT5>());
     // REGISTER_DUMPER(AssetDumperGfxWorld, m_gfx_world)
     RegisterAssetDumper(std::make_unique<light_def::DumperT5>());
