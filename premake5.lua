@@ -61,7 +61,7 @@ workspace "OpenAssetTools"
         defines "NDEBUG"
         optimize "Full"
         symbols "Off"
-        fatalwarnings { "All" }
+        -- fatalwarnings { "All" } -- off: VS2022 warns where VS2026 does not
     filter {}
 
     defines {
