@@ -733,7 +733,11 @@ namespace
             gfxWorld->draw.reflectionProbes[0].probeVolumeCount = 0;
             gfxWorld->draw.reflectionProbes[0].probeVolumes = nullptr;
 
+            // Shep: a real cube map if the zone has one (images/_reflection_probe0.dds), else the old 2D
+            // ",$black", which the game samples as a cube and draws reflections green with.
             std::string probeImageName = ",$black";
+            if (m_search_path.Open("images/_reflection_probe0.dds").IsOpen())
+                probeImageName = "*reflection_probe0";
             auto probeImageAsset = m_context.LoadDependency<AssetImage>(probeImageName);
             if (probeImageAsset == nullptr)
             {
