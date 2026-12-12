@@ -689,9 +689,10 @@ namespace
             size_t brushIdx = data.brushVec.size();
             for (const auto& face : hullMesh.m_faces)
             {
-                float planeDist = mathutils::getSignedDistanceToPlane(origin, face.m_P); // intially isn't normalised
-                planeDist /= face.m_P.m_N.getLength();                                   // normalise
-                planeDist = fabs(planeDist);                                             // normals are signed as well, so dist needs to be positive
+                // Plane dist is signed: normal . (point on the plane) = -D / |N| (quickhull planes are N.x + D = 0, normals
+                // face out). fabs() here moved every side whose plane lies on the far side of the origin, so rotated
+                // brushes there collided as their bounding box (Der Berg's 25-degree stairwell was solid).
+                float planeDist = -mathutils::getSignedDistanceToPlane(origin, face.m_P) / face.m_P.m_N.getLength();
                 auto planeNorm = face.m_P.m_N.getNormalized();
 
                 bool found = false;
